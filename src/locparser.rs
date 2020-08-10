@@ -47,6 +47,12 @@ pub struct LocRecord {
     pub us_county_fips: Option<u32>,
 }
 
+#[derive(Debug, Deserialize, PartialEq, Clone)]
+pub struct LocRec {
+    pub fips: u32,
+    pub population: Option<u64>,
+}
+
 pub fn parse_to_final<A: Iterator<Item = csv::StringRecord>>(
     striter: A,
 ) -> impl Iterator<Item = LocRecord> {
@@ -65,14 +71,16 @@ pub fn parse_init_file<P: AsRef<Path>>(filename: P) -> Result<csv::Reader<File>,
 
 /* Will panic on parse error.  */
 pub fn parse<'a, A: std::io::Read>(
+    fipshm: HashMap<u32, u64>,
     rdr: &'a mut csv::Reader<A>,
-) -> HashMap<String, u32> {
+) -> HashMap<String, LocRec> {
     let recs = parse_records(rdr.byte_records());
     let finaliter = parse_to_final(recs);
     let mut hm = HashMap::new();
     for rec in finaliter {
         if let Some(fips) = rec.us_county_fips {
-                hm.insert(rec.key, fips);
+            hm.insert(rec.key, LocRec {fips,
+            population: fipshm.get(&fips).map(|x| *x)});
         }
     }
     hm
