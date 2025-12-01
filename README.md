@@ -1,21 +1,18 @@
 # COVID-19 Database for Research and Analysis
 
-![build](https://github.com/jgoerzen/covid19db/workflows/build/badge.svg) ![tests](https://github.com/jgoerzen/covid19db/workflows/tests/badge.svg)
-![docs](https://docs.rs/covid19db/badge.svg)
-
 This repository contains tools to generate a COVID-19 database for research and analysis, and links to a pre-generated database.  The database is a self-contained [Sqlite](https://www.sqlite.org/) database which can be used on any platform.
 
 The program in this library can be run on your machine to download data from the Internet and assemble your own database.  The process takes approximately two minutes and you can run it however often you like to obtain the latest data.  Alternatively, a database is generated daily that you can download as well.
 
 # Download the database
 
-You can download a compressed database for yourself here: [covid19db.zip](https://github.com/jgoerzen/covid19db/releases/download/v0.1.0/covid19db.zip).
+You can download a compressed database for yourself here: [covid19db.zip](https://github.com/codekraken-cmd/covid19db/releases/download/v0.1.0/covid19db.zip).
 
 This file is automatically regenerated daily.
 
 # Example uses
 
-This data is used in the [COVID-19 in Kansas](https://github.com/jgoerzen/covid19ks) project.  It has [graphs automatically updated daily](https://jgoerzen.github.io/covid19ks/) with a unique perspective on various data.
+This data is used in the [COVID-19 in Kansas](https://github.com/codekraken-cmd/covid19ks) project.  It has [graphs automatically updated daily](https://codekraken-cmd.github.io/covid19ks/) with a unique perspective on various data.
 
 # Using the data
 
@@ -71,7 +68,7 @@ These are potential future integrations:
 A command like this should do it
 
 ``` sh
-git clone https://github.com/jgoerzen/covid19db
+git clone https://github.com/codekraken-cmd/covid19db
 cd covid19db
 cargo run --release
 ```
@@ -90,11 +87,11 @@ This is a rapidly-changing field and the data providers change their schemas on 
 
 # Users
 
-This data is used by the [Kansas COVID-19 Charts project](https://github.com/jgoerzen/covid19ks) and perhaps others.
+This data is used by the [Kansas COVID-19 Charts project](https://github.com/codekraken-cmd/covid19ks) and perhaps others.
 
 # Copyright and Acknowledgments
 
-    This code is Copyright (c) 2019-2020 John Goerzen
+    This code is Copyright (c) 2019-2020 CodeKraken-cmd
 
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
